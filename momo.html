@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Sports Day classroom games</title>
+<meta name="claude:search" content="A classroom games site where teams race emoji and animal runners along a blue running track. Pick from sixteen quick learning games in maths, English, geography, science, history, logic and Tamil, or paste your own quiz. Correct answers move the team that is up; there are steals, turns, levels, undo and a solo mode. Everything fits one screen with no scrolling. Also a team scoreboard, quiz show and educational games hub.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+Thambi+2:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14163a);--ink:light-dark(#171a45,#f4f3ff);--soft:light-dark(#4d5079,#bcbdea);--line:light-dark(#d5d7ee,#3a3d78);--field:light-dark(#eef0ff,#23265a);--sky:light-dark(#ffd23f,#2b2270);--skyink:light-dark(#171a45,#fff);--track:light-dark(#2347c5,#1c379c);--lane:light-dark(#1b3aa8,#152a7c);--hot:#ff5a3c;--sun:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3,.d{font-family:"Baloo Thambi 2","Trebuchet MS",sans-serif;font-weight:800;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:12px;padding:8px 16px;background:var(--field);font-weight:700}
+button:hover{filter:brightness(1.06)}button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+select,input,textarea{background:var(--bg);border:2px solid var(--line);border-radius:12px;min-height:44px;padding:8px 12px}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+.go{background:var(--hot);color:#22060a}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+html,body{height:100%;overflow:hidden}
+body{display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr)}
+button,select,input{min-height:40px}
+#sky{background:var(--sky);color:var(--skyink);position:relative;overflow:hidden}
+#sky>svg{position:absolute;right:0;bottom:0;height:100%;width:auto;aspect-ratio:760/280}
+#sky .wrap{position:relative;display:flex;align-items:center;gap:8px 24px;height:clamp(50px,13dvh,124px)}
+#top{display:flex;gap:6px}#top button{background:#fff;color:#171a45;white-space:nowrap}#top button[aria-pressed=true]{background:#171a45;color:#fff}
+#sky h1{font-size:clamp(23px,7dvh,56px);white-space:nowrap}
+.play #sky h1,.play #sky>svg{display:none}.play #sky .wrap{height:50px}
+@media(max-width:980px){#sky>svg{display:none}#sky .wrap{height:50px;justify-content:space-between}#sky h1{font-size:24px}}
+@media(max-width:600px){#sky .wrap{padding-inline:10px;gap:8px}#top button{padding:4px 9px;font-size:14px}#full{display:none}}
+</style>
+<header id="sky">
+<svg viewBox="0 0 760 280" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+<circle cx="380" cy="82" r="38" fill="#fff" opacity=".85"/>
+<path d="M0 280Q130 170 300 214T620 176T760 190V280Z" fill="#f4a52c"/>
+<g><path d="M428 128H700V280H428Z" fill="#e8503a"/><path d="M660 128H700V280H660Z" fill="#c23a2c"/><path d="M414 130L564 62 714 130Z" fill="#7d2340"/><path d="M564 62L714 130H640Z" fill="#611631"/>
+<path d="M564 62V18" stroke="#171a45" stroke-width="5"/><path d="M566 18Q590 10 616 22V44Q590 34 566 42Z" fill="#2347c5"/>
+<circle cx="564" cy="104" r="17" fill="#fff"/><path d="M564 93V104H572" stroke="#171a45" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g fill="#fff3c4"><path d="M450 150h40v38h-40zM506 150h22v38h-22zM600 150h22v38h-22zM636 150h40v38h-40zM450 206h40v38h-40zM636 206h40v38h-40z"/></g>
+<path d="M536 280V206Q564 178 592 206V280Z" fill="#7d2340"/><path d="M564 192V280" stroke="#e8503a" stroke-width="4"/></g>
+<g fill="#1f8a5b"><circle cx="350" cy="206" r="40"/><circle cx="318" cy="228" r="28"/><circle cx="384" cy="230" r="28"/><circle cx="738" cy="214" r="38"/></g><g fill="#17694a"><path d="M350 246a40 40 0 0 0 40-40 40 40 0 0 1-60 32z"/></g>
+<path d="M350 226V280M738 236V280" stroke="#6b3a22" stroke-width="10"/>
+<path d="M0 262Q200 244 420 260T760 256V280H0Z" fill="#2ba56c"/>
+</svg>
+<div class="wrap"><h1>Sports Day</h1><div id="top">
+<button id="home" data-act="home" hidden>All games</button>
+<button id="mTeams" data-act="mode" data-v="teams">Teams</button><button id="mSolo" data-act="mode" data-v="solo">Solo</button>
+<button id="snd" data-act="snd">Sound on</button><button id="full" data-act="full">Full screen</button></div></div>
+</header>
+
+<style>
+#trk{--lh:min(58px,calc(38dvh/var(--n)));background:var(--track);color:#fff;border-top:4px solid #fff}
+.play #trk{--lh:min(46px,calc(29dvh/var(--n)))}
+.lane{display:grid;grid-template-columns:var(--lh) 190px minmax(0,1fr) 62px auto;align-items:center;gap:8px;border-bottom:2px solid #ffffffd9;padding:0 max(12px,2vw);height:var(--lh)}
+.lane.up{background:var(--lane)}
+.lane input,.lane button{min-height:0;height:calc(var(--lh) - 6px);border-radius:9px;line-height:1}
+.lane input{background:#0000;border:0;color:#fff;font:800 min(19px,calc(var(--lh)*.52)) "Baloo Thambi 2",sans-serif;padding:0 8px;width:100%}
+.lane input:hover{background:#ffffff2b}.lane.up input{background:var(--sun);color:#171a45}
+.lane button{padding:0 10px;background:#ffffff2b;color:#fff;font-size:min(16px,calc(var(--lh)*.45))}.lane .n{border-radius:50%;width:calc(var(--lh) - 6px);padding:0}
+.lane.up .n{background:var(--sun);color:#171a45}
+.run{position:relative;height:100%;background:repeating-conic-gradient(#fff 0 25%,#171a45 0 50%) 100% 0/16px 16px repeat-y,repeating-linear-gradient(90deg,#ffffff38 0 2px,#0000 2px 10%)}
+.lane .crit{--w:calc(var(--lh)*1.08);position:absolute;bottom:0;left:calc(var(--p)*(100% - 16px - var(--w)));width:var(--w);height:100%;padding:0;background:none;transition:left .9s cubic-bezier(.3,1.3,.5,1)}
+.lane.up .crit{animation:hop .7s infinite alternate ease-in-out}@keyframes hop{to{transform:translateY(-3px)}}
+.crit svg{display:block;width:100%;height:100%}.emo{display:block;font:calc(var(--lh)*.76)/calc(var(--lh) - 2px) "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;text-align:center}dialog .emo{font-size:min(96px,20dvh);line-height:1.2}
+.lane .sc{font:800 min(28px,calc(var(--lh)*.68))/1 "Baloo Thambi 2",sans-serif;background:none;padding:0;text-align:right}.adj{display:flex;gap:6px}
+#ctl{display:flex;gap:8px;align-items:center;padding-block:6px;height:52px}
+#ctl label{display:flex;align-items:center;gap:8px;margin-left:auto;white-space:nowrap}#ctl select{background:#fff;color:#171a45;color-scheme:light}#ctl button{background:#ffffff2b;color:#fff;white-space:nowrap}
+.play .adj,.play #ctl{display:none}.play .lane{grid-template-columns:var(--lh) 180px minmax(0,1fr) 62px}
+@media(max-width:600px){.lane,.play .lane{grid-template-columns:122px minmax(0,1fr) 40px;gap:4px;padding-inline:8px}.lane .n,.adj{display:none}.lane input{font-size:min(14px,calc(var(--lh)*.56));padding:0 5px}
+#ctl{gap:4px;padding-inline:8px;height:48px}#ctl button{font-size:13px;padding:4px 7px}#ctl label span{display:none}#ctl select{padding:4px;font-size:14px}}
+@media(max-height:520px) and (min-width:601px){body{grid-template:auto minmax(0,1fr)/minmax(0,44fr) minmax(0,56fr)}#sky{grid-column:1/-1}#sky .wrap{height:46px}
+#trk{--lh:min(48px,calc((100dvh - 98px)/var(--n)))}.play #trk{--lh:min(48px,calc((100dvh - 54px)/var(--n)))}
+.lane,.play .lane{grid-template-columns:122px minmax(0,1fr) 40px;gap:4px;padding-inline:8px}.lane .n,.adj{display:none}.lane input{font-size:min(14px,calc(var(--lh)*.56));padding:0 5px}
+#ctl{gap:4px;padding:2px 8px;height:44px}#ctl button{font-size:12px;padding:2px 6px}#ctl label span{display:none}#ctl select{padding:2px;font-size:13px}}
+</style>
+<section id="trk" aria-label="Scoreboard race"><div id="lanes"></div>
+<div class="wrap" id="ctl"><button data-act="add" aria-label="Add team">Add<span class="x"> team</span></button><button data-act="delp" aria-label="Delete team">Delete<span class="x"> team</span></button><button data-act="pick" aria-label="Pick a team">Pick<span class="x"> a team</span></button><button data-act="undo">Undo</button><button data-act="reset">New race</button>
+<label><span>Finish line</span><select id="goal" aria-label="Finish line points"><option>50</option><option>100</option><option>200</option><option>500</option></select></label></div></section>
+
+<style>
+main{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);width:100%;height:100%;overflow:hidden}
+#homeV{display:flex;flex-direction:column;padding-block:8px 12px;height:100%}
+#find{display:flex;gap:8px;align-items:center;margin-bottom:8px}#find h2{font-size:27px;margin-right:auto;white-space:nowrap}#q{width:190px}
+#pg{display:flex;gap:6px;align-items:center;white-space:nowrap}
+#grid{flex:1;min-height:0;display:grid;gap:8px;overflow:hidden}
+.g{container-type:size;text-align:left;padding:0;min-height:0;border-radius:14px;overflow:hidden;background:var(--c);color:#171a45}
+.gi{height:100%;display:flex;flex-direction:column;padding:6px 10px 7px}.gi svg{flex:1;min-height:0;width:100%;display:block}
+.g h3{font-size:clamp(14px,15cqh,23px);line-height:1.1}.g span,.g small{font-weight:400;font-size:14px;line-height:1.25;display:none}
+@container(min-height:150px) and (min-width:150px){.g span,.g small{display:block}}
+@media(max-width:760px){#find h2{display:none}#q{flex:1;width:auto}}
+@media(max-width:600px){main.wrap{padding-inline:8px}.gi{padding:4px 7px 5px}#find select{max-width:112px}#pg button{padding:4px 9px}#find{gap:5px}}
+</style>
+<main class="wrap"><section id="homeV"><div id="find"><h2>Choose your event</h2>
+<input id="q" type="search" placeholder="Search games" aria-label="Search games"><select id="subs" aria-label="Subject"></select><div id="pg"><button id="pp" data-act="pg" data-v="-1" aria-label="Previous games">‹</button><span id="pn"></span><button id="px" data-act="pg" data-v="1" aria-label="More games">›</button></div></div>
+<div id="grid"></div></section>
+
+<style>
+#playV{display:flex;flex-direction:column;height:100%;padding-block:8px;max-width:980px;margin:auto;width:100%}
+#bar{display:flex;gap:4px 14px;align-items:center;margin-bottom:6px;white-space:nowrap}#bar h2{font-size:clamp(20px,3.6dvh,30px)}
+#who{font-size:17px;margin:0 auto 0 0;color:var(--soft);overflow:hidden;text-overflow:ellipsis}#who b{color:var(--ink)}
+#prog{height:6px;flex:none;border-radius:9px;background:var(--field);overflow:hidden;margin-bottom:10px}#prog i{display:block;height:100%;background:var(--hot);width:0;transition:width .3s}
+#sbox{flex:1;min-height:0;overflow:hidden;padding:3px}#stage{height:100%}
+.ask{font-size:clamp(21px,4.6dvh,40px);margin:0 0 min(16px,2dvh);overflow-wrap:anywhere}.ask svg{display:block;height:min(24dvh,220px);aspect-ratio:3/2;border:2px solid var(--line);margin-top:8px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts button{font-size:clamp(16px,2.6dvh,21px);line-height:1.2;text-align:left;padding:8px 12px;min-height:clamp(46px,8.5dvh,72px);border:3px solid var(--line);background:var(--bg);display:flex;gap:10px;align-items:center;overflow-wrap:anywhere}
+.opts button i{font:800 17px/30px "Baloo Thambi 2",sans-serif;background:var(--field);border-radius:8px;min-width:30px;text-align:center}
+.opts .ok{background:#2ba56c;border-color:#2ba56c;color:#05180e}.opts .ok i,.opts .no i{background:#ffffff70}.opts .no{background:#ffb3a5;border-color:#ffb3a5;color:#3c0b02}.opts .dim{opacity:.5}
+#msg{flex:none;min-height:56px;padding-top:8px;font-size:17px;line-height:1.3;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}#msg span{flex:0 1 auto}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tiles button,.tiles span{font:800 26px/1 "Baloo Thambi 2",sans-serif;width:46px;height:48px;min-height:0;padding:0;display:grid;place-items:center;border-radius:10px;background:var(--sun);color:#171a45}.tiles span{background:none;border:3px dashed var(--line);color:var(--ink)}.tiles button:disabled{opacity:.2}
+.big{font-size:clamp(36px,9dvh,80px)}#ans{font-size:30px;width:min(100%,300px);font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:7px;height:100%}.cards button{min-height:0;padding:4px;line-height:1.1;font-size:clamp(13px,2.4vw,20px);background:var(--track);color:#fff;overflow-wrap:anywhere}.cards button.open{background:var(--sun);color:#171a45}.cards button.ok{background:#2ba56c;color:#05180e}
+@media(min-width:601px){.cards{grid-template-columns:repeat(var(--w),minmax(0,1fr))}}
+.pads{display:grid;grid-template:1fr 1fr/1fr 1fr;gap:10px;max-width:460px;height:min(100%,420px);margin:auto}.pads button{min-height:0;opacity:.5;border-radius:20px}.pads .lit{opacity:1;outline:6px solid var(--ink);outline-offset:-6px}
+.ang{display:flex;gap:6px 28px;align-items:center}.ang>div{flex:1}#angle{height:min(36dvh,300px);aspect-ratio:1;flex:none}input[type=range]{width:100%;accent-color:var(--hot);padding:0;border:0;background:none}
+@media(max-width:600px){#playV{padding-block:6px}#bar{gap:8px}#bar h2{font-size:18px}#bar label{font-size:0}#bar select{font-size:14px;padding:4px 6px}#who{font-size:14px}#angle{height:min(26dvh,200px)}.ang{gap:12px}.ang .big{font-size:36px}#msg{font-size:15px}#msg button{padding:4px 11px}}
+#bar h2,#bar label{flex:none}
+@media(max-width:600px),(max-height:520px){#bar{gap:8px}#bar h2{font-size:18px}#bar label{font-size:0}#bar select{font-size:14px;padding:4px 6px}#who{font-size:14px;line-height:1.15;white-space:normal}#find select{max-width:112px}#pg button{padding:4px 9px}#find{gap:5px}}
+@media(max-height:520px){#msg{min-height:44px;font-size:15px;padding-top:4px}#msg button{padding:2px 12px}}
+.end{background:var(--sun);color:#171a45;border-radius:22px;padding:min(28px,3dvh) 24px}.end h2{font-size:36px}.end p{margin:10px 0}.end .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.end button{background:#171a45;color:#fff}
+#own{height:100%;display:flex;flex-direction:column;gap:8px}#own label{font-size:15px;line-height:1.3}#own textarea{flex:1;min-height:90px;width:100%;resize:none}
+</style>
+<section id="playV" hidden><div id="bar"><h2 id="gname"></h2><p id="who"></p><label>Level <select id="level"><option value="0">Easy</option><option value="1">Medium</option><option value="2">Hard</option></select></label></div>
+<div id="prog"><i></i></div><div id="sbox"><div id="stage"></div></div><div id="msg" role="status"></div></section></main>
+
+<style>
+dialog{border:0;border-radius:24px;padding:min(28px,4dvh) 24px;max-width:min(420px,92vw);max-height:96dvh;background:var(--sun);color:#171a45;text-align:center}dialog::backdrop{background:#171a45c0}dialog h2{font-size:min(38px,9dvh)}dialog p{margin:8px 0}dialog svg{width:min(150px,30dvh)}dialog .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}@media(max-width:760px),(max-height:520px){#ctl .x{display:none}}.list .row{display:grid;grid-template-columns:1fr 1fr;gap:6px}.list button{min-height:min(44px,11dvh);padding:2px 8px;font-size:15px}.list button:last-child{grid-column:1/-1;background:#fff;color:#171a45}
+dialog button{background:#171a45;color:#fff}
+</style>
+<dialog id="dlg"><div id="dbody"></div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rnd(0,a.length-1)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- runners ---------- */
+const KINDS=[['Foxes','#ff8a2b'],['Owls','#d9a566'],['Frogs','#5fd068'],['Pandas','#ffffff'],['Rabbits','#ff9fc4'],['Bears','#a8683c']];
+const critter=k=>{const c=KINDS[k][1],D='#171a45',limb=k==3?D:c;
+const ears=[`<path d="M34 16L35 1 46 10ZM48 10L58 1 58 17Z" fill="${c}"/><path d="M37 11L38 5 43 10Z" fill="${D}"/>`,`<path d="M33 14L33 3 44 9ZM49 9L59 3 59 15Z" fill="${c}"/>`,`<circle cx="39" cy="9" r="7" fill="${c}"/><circle cx="54" cy="9" r="7" fill="${c}"/>`,`<circle cx="36" cy="9" r="6" fill="${D}"/><circle cx="56" cy="9" r="6" fill="${D}"/>`,`<ellipse cx="38" cy="4" rx="4.500" ry="12" fill="${c}" transform="rotate(-18 38 8)"/><ellipse cx="50" cy="3" rx="4.500" ry="12" fill="${c}" transform="rotate(6 50 8)"/>`,`<circle cx="36" cy="9" r="6" fill="${c}"/><circle cx="56" cy="9" r="6" fill="${c}"/>`][k];
+const tail=[`<path d="M14 36Q-4 34 2 16Q10 22 20 32Z" fill="${c}"/><path d="M2 16Q0 24 3 28L9 21Z" fill="#fff"/>`,`<path d="M12 34L2 30 6 42Z" fill="${c}"/>`,'',`<circle cx="10" cy="34" r="4" fill="#fff"/>`,`<circle cx="9" cy="33" r="6" fill="#fff"/>`,`<circle cx="10" cy="34" r="4" fill="${c}"/>`][k];
+const face=k==1?`<circle cx="42" cy="19" r="6.500" fill="#fff"/><circle cx="54" cy="19" r="6.500" fill="#fff"/><circle cx="43" cy="19" r="3" fill="${D}"/><circle cx="55" cy="19" r="3" fill="${D}"/><path d="M46 23H52L49 29Z" fill="#ff5a3c"/>`:k==2?`<circle cx="40" cy="9" r="3.500" fill="${D}"/><circle cx="55" cy="9" r="3.500" fill="${D}"/><path d="M39 23Q48 31 58 22" stroke="${D}" stroke-width="2.500" fill="none" stroke-linecap="round"/>`:`${k==3?`<ellipse cx="42" cy="18" rx="5" ry="6" fill="${D}"/><ellipse cx="55" cy="18" rx="5" ry="6" fill="${D}"/>`:''}<ellipse cx="52" cy="25" rx="8" ry="5.500" fill="#fff"/><circle cx="43" cy="18" r="2.400" fill="${k==3?'#fff':D}"/><circle cx="55" cy="18" r="2.400" fill="${k==3?'#fff':D}"/><ellipse cx="55" cy="23" rx="3" ry="2.200" fill="${D}"/>`;
+return `<svg viewBox="-4 -10 70 66" aria-hidden="true"><ellipse cx="32" cy="54" rx="24" ry="3" fill="#00000040"/><g stroke="${limb}" stroke-width="7" stroke-linecap="round" fill="none"><path d="M18 42L8 49M27 44L31 52M36 43L46 50M38 38L52 38"/></g>${tail}<ellipse cx="26" cy="35" rx="17" ry="13" fill="${c}"/><path d="M10 39a17 13 0 0 0 32 0Q26 48 10 39Z" fill="#0000001f"/><path d="M29 24Q39 34 35 47L43 40V28Z" fill="#ff5a3c"/>${ears}<ellipse cx="48" cy="19" rx="15" ry="14" fill="${c}"/>${face}</svg>`};
+
+const TEAMS=[['PHAT GUS','🐷'],['SIDAWGG','🐶'],['JUS# NOTHING','🤷'],['DA DUDS','🤡'],['SUGAR RUSH','🤪'],['CHEESE CAKE','🍰'],['DUMY STRAT','🥴'],['IM SOWEY','🥺']];
+const fig=t=>t.e?`<span class="emo" aria-hidden="true">${esc(t.e)}</span>`:critter(t.k);
+
+/* ---------- state ---------- */
+const KEY='sportsday1';
+let S={mode:'teams',v:2,teams:TEAMS.map(([name,e],i)=>({id:i+1,e,name,score:0})),solo:{id:0,k:0,name:'You',score:0},up:0,goal:200,level:1,best:{},own:'',snd:true,hist:[]};
+const load=o=>{if(!o||!Array.isArray(o.teams)||!o.teams.length)return;if(o.v!=2){o={...o};for(const k of['v','teams','hist','up'])delete o[k]}S={...S,...o}};
+try{load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const L=()=>S.mode=='solo'?[S.solo]:S.teams,up=()=>L()[S.up]||L()[0];
+let ac;const beep=(f,t=.14,w='triangle')=>{if(!S.snd)return;try{ac=ac||new AudioContext;const o=ac.createOscillator(),g=ac.createGain();o.type=w;o.frequency.value=f;g.gain.setValueAtTime(.14,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+t)}catch(e){}};
+const good=()=>{beep(660);setTimeout(()=>beep(880,.2),90)},bad=()=>beep(170,.25,'sawtooth');
+
+const drawTrack=()=>{if(S.up>=L().length)S.up=0;const solo=S.mode=='solo';$('trk').style.setProperty('--n',Math.max(4,L().length));
+$('lanes').innerHTML=L().map((t,i)=>`<div class="lane" data-i="${i}"><button class="n d" data-act="up" data-i="${i}" title="Give this team the turn" aria-label="Lane ${i+1}: give the turn">${i+1}</button><input id="nm${t.id}" data-i="${i}" maxlength="16" aria-label="Name for lane ${i+1}" value="${esc(t.name)}"><div class="run"><button class="crit" data-act="emo" data-i="${i}" title="Change this runner" aria-label="Change the runner in lane ${i+1}">${fig(t)}</button></div><button class="sc" data-act="sco" data-i="${i}" aria-label="Change points for lane ${i+1}"></button><div class="adj"><button data-act="pts" data-i="${i}" data-v="-5" aria-label="Take 5 from lane ${i+1}">−5</button><button data-act="pts" data-i="${i}" data-v="10" aria-label="Give 10 to lane ${i+1}">+10</button>${solo?'':`<button data-act="del" data-i="${i}" title="Delete this team" aria-label="Delete lane ${i+1}">✕</button>`}</div></div>`).join('');sync()};
+const sync=()=>{document.querySelectorAll('.lane').forEach((e,i)=>{const t=L()[i];e.classList.toggle('up',i==S.up);e.querySelector('.crit').style.setProperty('--p',Math.max(0,Math.min(1,t.score/S.goal)));e.querySelector('.sc').textContent=t.score});
+$('mTeams').setAttribute('aria-pressed',S.mode=='teams');$('mSolo').setAttribute('aria-pressed',S.mode=='solo');$('snd').textContent=S.snd?'Sound on':'Sound off';$('goal').value=S.goal;$('level').value=S.level;
+document.querySelectorAll('[data-act=add],[data-act=delp],[data-act=pick]').forEach(b=>b.hidden=S.mode=='solo');
+if(R)$('who').innerHTML=S.mode=='solo'?'':`${up().e?esc(up().e)+' ':''}<b>${esc(up().name)}</b> ${R.steal?'can steal':'are up'}`;save()};
+const award=(t,v)=>{if(!v)return;const was=t.score;t.score=Math.max(0,t.score+v);S.hist.push([t.id,t.score-was]);S.hist=S.hist.slice(-60);if(R)R.got[t.id]=(R.got[t.id]||0)+t.score-was;sync()};
+let cheered=false;
+const checkWin=()=>{const b=[...L()].sort((a,b)=>b.score-a.score);if(b[0].score<S.goal){cheered=false;return}if(cheered||(b[1]&&b[1].score==b[0].score))return;cheered=true;
+[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.3),i*130));
+box(`${fig(b[0])}<h2>${esc(b[0].name)} ${S.mode=='solo'?'made it!':'win the race!'}</h2><p>${b[0].score} points at the finish line.</p>`,[['New race',()=>reset()],['Keep going',()=>{}]])};
+const box=(h,bs)=>{$('dlg').classList.remove('list');$('dbody').innerHTML=h+'<div class="row">'+bs.map((b,i)=>`<button data-b="${i}">${b[0]}</button>`).join('')+'</div>';$('dbody').onclick=e=>{const b=e.target.closest('[data-b]');if(b){$('dlg').close();bs[b.dataset.b][1]()}};if(!$('dlg').open)$('dlg').showModal()};
+const reset=()=>{[...S.teams,S.solo].forEach(t=>t.score=0);S.hist=[];S.up=0;cheered=false;sync()};
+
+/* ---------- question banks ---------- */
+const CAP=[['Australia','Canberra','Sydney'],['Canada','Ottawa','Toronto'],['Brazil','Brasília','Rio de Janeiro'],['Turkey','Ankara','Istanbul'],['New Zealand','Wellington','Auckland'],['India','New Delhi','Mumbai'],['Japan','Tokyo','Osaka'],['Egypt','Cairo','Alexandria'],['Kenya','Nairobi','Mombasa'],['Morocco','Rabat','Casablanca'],['Vietnam','Hanoi','Ho Chi Minh City'],['Pakistan','Islamabad','Karachi'],['Nigeria','Abuja','Lagos'],['Spain','Madrid','Barcelona'],['Italy','Rome','Milan'],['Germany','Berlin','Munich'],['China','Beijing','Shanghai'],['Peru','Lima','Cusco'],['Argentina','Buenos Aires','Córdoba'],['Colombia','Bogotá','Medellín'],['Ecuador','Quito','Guayaquil'],['Poland','Warsaw','Kraków'],['Portugal','Lisbon','Porto'],['Saudi Arabia','Riyadh','Jeddah'],['Nepal','Kathmandu','Pokhara'],['Thailand','Bangkok','Chiang Mai'],['Ghana','Accra','Kumasi'],['United States','Washington, D.C.','New York City']];
+const st=(d,cs,w=cs.map(()=>1))=>{let at=0;const T=w.reduce((a,b)=>a+b);return cs.map((c,i)=>{const s=w[i]/T,o=at;at+=s;return d=='h'?`<rect y="${o*60}" width="90" height="${s*60+.3}" fill="${c}"/>`:`<rect x="${o*90}" width="${s*90+.3}" height="60" fill="${c}"/>`}).join('')};
+const cr=(b,c,i)=>`<rect width="90" height="60" fill="${b}"/><path d="M32 0V60M0 30H90" stroke="${c}" stroke-width="${i?14:11}"/>`+(i?`<path d="M32 0V60M0 30H90" stroke="${i}" stroke-width="7"/>`:'');
+const FLAG={France:st('v',['#0b2a7a','#fff','#e1000f']),Italy:st('v',['#009246','#fff','#ce2b37']),Ireland:st('v',['#169b62','#fff','#ff883e']),Belgium:st('v',['#111','#fae042','#ed2939']),Germany:st('h',['#111','#d00','#ffce00']),Netherlands:st('h',['#ae1c28','#fff','#21468b']),Austria:st('h',['#ed2939','#fff','#ed2939']),Hungary:st('h',['#cd2a3e','#fff','#436f4d']),Bulgaria:st('h',['#fff','#00966e','#d62612']),Estonia:st('h',['#0072ce','#111','#fff']),Lithuania:st('h',['#fdb913','#006a44','#c1272d']),Poland:st('h',['#fff','#dc143c']),Indonesia:st('h',['#ce1126','#fff']),Ukraine:st('h',['#0057b7','#ffd700']),Nigeria:st('v',['#008751','#fff','#008751']),Peru:st('v',['#d91023','#fff','#d91023']),Armenia:st('h',['#d90012','#0033a0','#f2a800']),Gabon:st('h',['#009e60','#fcd116','#3a75c4']),'Sierra Leone':st('h',['#1eb53a','#fff','#0072c6']),Colombia:st('h',['#fcd116','#003893','#ce1126'],[2,1,1]),Thailand:st('h',['#a51931','#fff','#2d2a4a','#fff','#a51931'],[1,1,2,1,1]),Mauritius:st('h',['#ea2839','#1a206d','#ffd500','#00a551']),Botswana:st('h',['#75aadb','#fff','#111','#fff','#75aadb'],[9,1,4,1,9]),Japan:`<rect width="90" height="60" fill="#fff"/><circle cx="45" cy="30" r="18" fill="#bc002d"/>`,Bangladesh:`<rect width="90" height="60" fill="#006a4e"/><circle cx="40.500" cy="30" r="18" fill="#f42a41"/>`,Sweden:cr('#006aa7','#fecc00'),Denmark:cr('#c8102e','#fff'),Finland:cr('#fff','#003580'),Norway:cr('#ba0c2f','#fff','#00205b'),Iceland:cr('#02529c','#fff','#dc1e35'),Czechia:st('h',['#fff','#d7141a'])+'<path d="M0 0L45 30 0 60Z" fill="#11457e"/>',India:st('h',['#ff9933','#fff','#138808'])+'<circle cx="45" cy="30" r="8" fill="none" stroke="#000080" stroke-width="1.500"/><circle cx="45" cy="30" r="4" fill="none" stroke="#000080" stroke-width="7" stroke-dasharray=".35 .697"/>'};
+const fsvg=n=>`<svg viewBox="0 0 90 60" role="img" aria-label="A flag">${FLAG[n]}</svg>`;
+const EL='Hydrogen H,Helium He,Lithium Li,Carbon C,Nitrogen N,Oxygen O,Fluorine F,Neon Ne,Sodium Na,Magnesium Mg,Aluminium Al,Silicon Si,Phosphorus P,Sulfur S,Chlorine Cl,Potassium K,Calcium Ca,Iron Fe,Nickel Ni,Copper Cu,Zinc Zn,Silver Ag,Tin Sn,Iodine I,Tungsten W,Platinum Pt,Gold Au,Mercury Hg,Lead Pb,Uranium U'.split(',').map(x=>x.split(' '));
+const LAB=[['Which gas do plants take in to make food?','Carbon dioxide','Oxygen','Nitrogen','Helium'],['What force pulls a dropped ball to the ground?','Gravity','Friction','Magnetism','Air resistance'],['Which planet is closest to the Sun?','Mercury','Venus','Mars','Earth'],['What part of the cell holds its DNA?','Nucleus','Cell membrane','Cytoplasm','Vacuole'],['At sea level, water boils at…','100 °C','90 °C','120 °C','80 °C'],['Which organ pumps blood around the body?','Heart','Lungs','Liver','Kidneys'],['What is the largest planet in the Solar System?','Jupiter','Saturn','Neptune','Uranus'],['A liquid turning into a gas is called…','Evaporation','Condensation','Freezing','Melting'],['Which of these is a renewable energy source?','Wind','Coal','Natural gas','Oil'],['What do we call an animal that eats only plants?','Herbivore','Carnivore','Omnivore','Predator'],['Which blood cells help fight infection?','White blood cells','Red blood cells','Platelets','Plasma'],['Electric current is measured in…','Amperes','Volts','Watts','Newtons'],['Which rock forms when magma or lava cools?','Igneous','Sedimentary','Metamorphic','Limestone'],['A substance with pH 2 is…','Acidic','Neutral','Alkaline','Salty'],['Which layer of Earth do we live on?','Crust','Mantle','Outer core','Inner core'],['How many legs does an insect have?','6','8','4','10'],['The Moon shines because it…','Reflects sunlight','Burns gas','Glows with heat','Reflects Earth’s city lights'],['Which material conducts electricity best?','Copper','Glass','Rubber','Wood'],['Which gas makes up most of the air we breathe?','Nitrogen','Oxygen','Carbon dioxide','Argon'],['What does a caterpillar form before it becomes a butterfly?','Chrysalis','Larva','Egg','Nest'],['Force is measured in…','Newtons','Joules','Metres','Grams']];
+const SPELL='necessary neccessary necesary neccesary,separate seperate separete seperete,definitely definately definitly definetly,rhythm rythm rhythym rythym,embarrass embarass embarras emberrass,accommodate accomodate acommodate acomodate,believe beleive belive beleve,receive recieve receve receeve,beautiful beautifull beutiful beautyful,February Febuary Feburary Februery,tomorrow tommorow tommorrow tomorow,occurred occured ocurred occurrd,government goverment governmant govermant,beginning begining beggining beginnning,surprise suprise surprize suprize,calendar calender calander calandar,library libary librery liberry,neighbour nieghbour neigbour neihbour,privilege priviledge privelege privilage,Wednesday Wensday Wednessday Wendesday,restaurant restaraunt resturant restaurent,scissors sissors scissers scissors,weird wierd weerd weired,knowledge knowlege knowledg nowledge'.split(',').map(x=>x.split(' '));
+const FIB=[['An octopus has three hearts.',1,'Two serve the gills and one serves the rest of the body.'],['Lightning never strikes the same place twice.',0,'Tall buildings are struck many times a year.'],['Bats are blind.',0,'All bats can see; many also use echolocation.'],['Venus is hotter than Mercury.',1,'Its thick atmosphere traps heat.'],['Botanically, a banana is a berry.',1,'A strawberry, though, is not.'],['Sharks are mammals.',0,'Sharks are fish.'],['Sound travels faster in water than in air.',1,'More than four times faster.'],['Goldfish forget everything after three seconds.',0,'They can remember training for months.'],['Spiders are insects.',0,'They are arachnids, with eight legs.'],['Most adults have 206 bones.',1,'Babies have more, and some fuse together.'],['Mount Kilimanjaro is in Kenya.',0,'It is in Tanzania.'],['Wild penguins live at the North Pole.',0,'Nearly all live in the Southern Hemisphere.'],['Diamond is made of carbon.',1,'So is the graphite in a pencil.'],['The Nile flows north.',1,'It runs into the Mediterranean Sea.'],['Zero is an odd number.',0,'It divides by 2 with nothing left over, so it is even.'],['Sunlight takes about 8 minutes to reach Earth.',1,'It travels about 150 million kilometres.'],['Antarctica is a desert.',1,'Very little rain or snow falls there.'],['A chessboard has 64 squares.',1,'Eight rows of eight.'],['A leap year has 365 days.',0,'It has 366.'],['The Great Wall of China is easy to see from the Moon.',0,'From that far away it is much too narrow.']];
+const TAM=[['அம்மா','Mother'],['தண்ணீர்','Water'],['மரம்','Tree'],['பூ','Flower'],['வீடு','House'],['நாய்','Dog'],['பூனை','Cat'],['சூரியன்','Sun'],['நிலா','Moon'],['பால்','Milk'],['புத்தகம்','Book'],['மீன்','Fish'],['யானை','Elephant'],['பறவை','Bird'],['கடல்','Sea'],['மழை','Rain'],['கை','Hand'],['கண்','Eye'],['பழம்','Fruit'],['பள்ளி','School'],['நண்பன்','Friend'],['சிவப்பு','Red']];
+const EV=[['The Great Pyramid of Giza is built',-2560],['The first recorded Olympic Games',-776],['Magna Carta is sealed',1215],['Columbus reaches the Americas',1492],['Work begins on the Taj Mahal',1632],['The Great Fire of London',1666],['The US Declaration of Independence',1776],['The French Revolution begins',1789],['The Suez Canal opens',1869],['Bell patents the telephone',1876],['The Eiffel Tower opens',1889],['The Wright brothers fly',1903],['The Titanic sinks',1912],['Fleming discovers penicillin',1928],['India becomes independent',1947],['Everest is climbed to the top',1953],['Sputnik orbits Earth',1957],['People walk on the Moon',1969],['The Berlin Wall falls',1989],['The first iPhone goes on sale',2007],['Chandrayaan-3 lands on the Moon',2023]];
+const WORDS=[['river','Water flowing to the sea'],['tiger','A striped big cat'],['cloud','It floats in the sky'],['bread','Baked from flour'],['piano','It has black and white keys'],['lemon','A sour yellow fruit'],['chalk','Used on a blackboard'],['ocean','A huge body of salt water'],['planet','It travels around a star'],['bridge','It crosses a river'],['castle','A home with towers and walls'],['rocket','It launches into space'],['garden','Where vegetables grow'],['monkey','It swings through trees'],['winter','The coldest season'],['pencil','You write and rub out'],['volcano','A mountain that can erupt'],['library','A place to borrow books'],['dolphin','A clever sea mammal'],['kitchen','Where meals are made'],['compass','It points north'],['blanket','It keeps you warm in bed'],['triangle','It has three sides'],['dinosaur','It died out long ago'],['elephant','The largest land animal'],['umbrella','Handy in the rain'],['hospital','Where doctors work'],['calendar','It shows days and months']];
+const TYPE='about after again animal answer apple around beach begin better bird book bottle bright bring carry change child circle city clean clear close cloud colour could country dance dream earth early eight energy enough every family father field finger flower follow forest friend front fruit garden glass grass green group happy heart heavy horse house island jump kitchen large laugh learn letter light listen little machine many market maybe minute money month moon morning mother mountain music never night number ocean often open orange other paper party people picture place plane plant point pretty quick quiet rain ready right river rocket school science second seven shape short silver simple sister small smile snow something song sound space spring start station stone story street strong student summer sunny table teacher thank their thing think three tiger today together travel tree under until voice water weather week whale white window winter wonder word world write yellow young'.split(' ');
+const PAIR=[['Cat','Kitten'],['Dog','Puppy'],['Cow','Calf'],['Sheep','Lamb'],['Hot','Cold'],['Ancient','Modern'],['Hexagon','6 sides'],['Octagon','8 sides'],['H₂O','Water'],['½','50%'],['¼','25%'],['7 × 8','56'],['9 × 6','54'],['12 × 12','144'],['Paris','France'],['Tokyo','Japan'],['Cairo','Egypt'],['Goose','Geese'],['Mouse','Mice'],['Bee','Hive'],['Horse','Foal'],['Expand','Shrink']];
+
+/* ---------- question makers ---------- */
+const near=a=>{const s=new Set;for(const d of shuf([1,-1,2,-2,3,-3,5,-5,10,-10]))if(a+d>0&&s.size<3)s.add(a+d);return[...s]};
+const others=(all,a)=>shuf([...new Set(all)].filter(x=>x!=a)).slice(0,3);
+const mk={
+flag:n=>({q:'Whose flag is this?'+fsvg(n),a:n,w:others(Object.keys(FLAG),n)}),
+cap:c=>({q:`What is the capital of ${c[0]}?`,a:c[1],w:[c[2],...others(CAP.map(x=>x[1]),c[1]).slice(0,2)]}),
+el:e=>rnd(0,1)?{q:`Which element has the symbol ${e[1]}?`,a:e[0],w:others(EL.map(x=>x[0]),e[0])}:{q:`What is the symbol for ${e[0].toLowerCase()}?`,a:e[1],w:others(EL.map(x=>x[1]),e[1])},
+row:r=>({q:esc(r[0]),a:r[1],w:r.slice(2)}),
+spell:r=>({q:'Which spelling is right?',a:r[0],w:r.slice(1)}),
+fib:r=>({q:r[0],a:r[1]?'Fact':'Fib',w:[r[1]?'Fib':'Fact'],note:r[2],fixed:['Fact','Fib']}),
+tam:r=>rnd(0,1)?{q:`What does ${r[0]} mean?`,a:r[1],w:others(TAM.map(x=>x[1]),r[1])}:{q:`How do you say “${r[1].toLowerCase()}” in Tamil?`,a:r[0],w:others(TAM.map(x=>x[0]),r[0])},
+market:()=>{const v=S.level,it=shuf([['mango','mangoes'],['loaf','loaves'],['pencil','pencils'],['kite','kites'],['pumpkin','pumpkins']]),p=rnd(2,[6,12,19][v]),n=v?rnd(2,[3,4,7][v]):1,p2=v?rnd(3,[9,15,35][v]):0,c=p*n+p2,pay=v?Math.ceil((c+1)/50)*50:Math.ceil((c+1)/10)*10;return{q:v?`You buy ${n} ${it[0][1]} at ${p} coins each and a ${it[1][0]} for ${p2} coins. You pay ${pay}. How many coins do you get back?`:`A ${it[0][0]} costs ${p} coins. You pay ${pay}. How many coins do you get back?`,a:pay-c,w:near(pay-c)}},
+pattern:()=>{const v=S.level,t=rnd(0,[1,3,5][v]),a=rnd(1,9),d=rnd(2,[6,12,17][v]);let s=[];if(t==0)s=[0,1,2,3,4].map(i=>a+d*i);if(t==1)s=[0,1,2,3,4].map(i=>a+d*5-d*i);if(t==2)s=[0,1,2,3,4].map(i=>rnd.m*2**i);if(t==3){const k=rnd(1,6);s=[0,1,2,3,4].map(i=>(k+i)**2)}if(t==4){s=[rnd(1,5),rnd(2,7)];while(s.length<6)s.push(s.at(-1)+s.at(-2))}if(t==5){s=[rnd(1,5)];while(s.length<5)s.push(s.at(-1)*2+1)}
+const x=s.pop(),why=[`Add ${d} each time.`,`Take away ${d} each time.`,'Double each time.','Square numbers.','Add the last two numbers.','Double, then add 1.'][t];return{q:'What comes next?<br>'+s.join(', ')+', …',a:x,w:near(x),note:why}}};
+rnd.m=3;
+
+/* ---------- catalogue ---------- */
+const COL={Maths:'#ffc91f',English:'#7fb8ff',Geography:'#57d3c0',Science:'#ff9fc4',History:'#e9b872',Logic:'#b9a4ff',Tamil:'#ff8f6b','General knowledge':'#9be27a',Yours:'#e4e6f7'};
+const T=(s,x,y,z,c='#171a45',r=0)=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="middle" font-family="Baloo Thambi 2,Trebuchet MS,sans-serif" font-weight="800" transform="rotate(${r} ${x} ${y})">${s}</text>`;
+const B=(x,y,w,h,c,r=0,rx=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" transform="rotate(${r} ${x+w/2} ${y+h/2})"/>`;
+const deck=(id,name,sub,line,bank,make,art,o={})=>({id,name,sub,line,bank,make,art,run:quiz,...o});
+const G=[
+{id:'sum-sprint',name:'Sum Sprint',sub:'Maths',line:'Type as many answers as you can in 45 seconds',run:()=>sprint(1),art:T('7×8',100,82,82)},
+deck('flag-dash','Flag Dash','Geography','Name the country from its flag',()=>Object.keys(FLAG),mk.flag,`<path d="M46 12V105M112 24V105" stroke="#171a45" stroke-width="5"/><g transform="translate(48 14) scale(.62)">${FLAG.Japan}</g><g transform="translate(114 26) scale(.72)">${FLAG.Sweden}</g>`),
+{id:'echo-pads',name:'Echo Pads',sub:'Logic',line:'Watch the pads light up, then repeat the pattern',run:()=>echo(),art:B(56,10,42,40,'#ff5a3c')+B(103,10,42,40,'#2347c5')+B(56,55,42,40,'#2ba56c')+B(103,55,42,40,'#ffd23f')+'<circle cx="124" cy="30" r="9" fill="#fff"/>'},
+{id:'letter-soup',name:'Letter Soup',sub:'English',line:'Unscramble the word from its clue',run:()=>soup(),art:B(24,34,42,46,'#fff',-10)+B(78,24,42,46,'#ffd23f',6)+B(132,40,42,46,'#fff',12)+T('R',45,70,38,'#171a45',-10)+T('O',99,60,38,'#171a45',6)+T('W',153,76,38,'#171a45',12)},
+deck('fact-or-fib','Fact or Fib','General knowledge','Decide if the claim is true',()=>FIB,mk.fib,`<circle cx="66" cy="54" r="36" fill="#171a45"/><path d="M50 55L62 67 84 42" stroke="#9be27a" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="138" cy="54" r="36" fill="#ff5a3c"/><path d="M125 41L151 67M151 41L125 67" stroke="#fff" stroke-width="9" stroke-linecap="round"/>`),
+deck('element-hunt','Element Hunt','Science','Match elements to their symbols',()=>EL,mk.el,B(62,8,76,90,'#fff',-5)+T('Au',100,74,52,'#171a45',-5)+T('79',80,34,17,'#c2255c',-5)),
+{id:'time-line-up',name:'Time Line-up',sub:'History',line:'Tap events from earliest to latest',run:()=>timeline(),art:`<path d="M18 56H182" stroke="#171a45" stroke-width="6" stroke-linecap="round"/><path d="M30 52L54 14 78 52Z" fill="#fff3c4"/><path d="M54 14L78 52H60Z" fill="#c98f3e"/><path d="M96 52L104 12 112 52Z" fill="#7d2340"/><path d="M144 52V28Q152 6 160 28V52L168 56H136Z" fill="#fff"/><circle cx="152" cy="30" r="4" fill="#2347c5"/><g fill="#ff5a3c"><circle cx="54" cy="56" r="8"/><circle cx="104" cy="56" r="8"/><circle cx="152" cy="56" r="8"/></g>`},
+{id:'twin-tiles',name:'Twin Tiles',sub:'Logic',line:'Flip two cards and find the matching pair',run:()=>twins(),art:B(46,14,48,76,'#5b3fd1',-8)+B(108,14,48,76,'#fff',8)+T('½',132,68,46,'#171a45',8)+T('?',70,68,46,'#fff',-8)},
+{id:'angle-ace',name:'Angle Ace',sub:'Maths',line:'Judge the size of an angle by eye',run:()=>angle(),art:'<path d="M60 88H116A56 56 0 0 0 99 48Z" fill="#ff5a3c"/><path d="M150 88H60L126 20" stroke="#171a45" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
+deck('capital-hop','Capital Hop','Geography','Pick the capital and dodge the decoy city',()=>CAP,mk.cap,`<g fill="#0c6b60"><path d="M20 105V62H44V105ZM50 105V40H76V105ZM132 105V50H156V105ZM162 105V70H184V105Z"/></g><path d="M104 92C76 60 78 14 104 14S132 60 104 92Z" fill="#ff5a3c"/><circle cx="104" cy="42" r="11" fill="#fff"/>`),
+{id:'key-sprint',name:'Key Sprint',sub:'English',line:'Type the words before 40 seconds run out',run:()=>sprint(0),art:B(24,18,36,34,'#fff')+B(66,18,36,34,'#fff')+B(108,18,36,34,'#ff5a3c')+B(150,18,30,34,'#fff')+B(50,60,104,30,'#171a45')+T('K',42,43,24)+T('E',84,43,24)+T('Y',126,43,24)+T('S',165,43,24)},
+deck('lab-check','Lab Check','Science','Quick questions on life, matter and space',()=>LAB,mk.row,'<path d="M86 10V42L54 92Q52 100 62 100H138Q148 100 146 92L114 42V10Z" fill="#fff"/><path d="M72 66H128L146 92Q148 100 138 100H62Q52 100 54 92Z" fill="#2347c5"/><path d="M80 10H120" stroke="#171a45" stroke-width="7" stroke-linecap="round"/><circle cx="92" cy="82" r="6" fill="#9fc0ff"/><circle cx="112" cy="76" r="4" fill="#9fc0ff"/>'),
+deck('market-day','Market Day','Maths','Work out the change',null,mk.market,'<circle cx="74" cy="62" r="34" fill="#c47a00"/><circle cx="72" cy="57" r="34" fill="#fff0b0"/><circle cx="134" cy="66" r="26" fill="#a33520"/><circle cx="132" cy="62" r="26" fill="#ff8a5c"/>'+T('10',72,70,34)+T('5',132,72,28)),
+deck('spell-right','Spell Right','English','Spot the correct spelling',()=>SPELL,mk.spell,T('wierd',100,46,38,'#2b4f8f')+'<path d="M50 36H150" stroke="#ff5a3c" stroke-width="6" stroke-linecap="round"/>'+T('weird',100,92,46)),
+deck('pattern-patrol','Pattern Patrol','Logic','Find the next number in the sequence',null,mk.pattern,[14,24,40,60].map((h,i)=>B(34+i*36,94-h,28,h,i<3?'#5b3fd1':'#fff')).join('')+T('?',156,76,34)),
+deck('tamil-treasure','Tamil Treasure','Tamil','Match everyday Tamil words to English',()=>TAM,mk.tam,T('அ',62,76,62)+T('ஆ',146,76,50,'#fff')),
+{id:'own-quiz',name:'Your own quiz',sub:'Yours',line:'Paste your questions and play them here',run:()=>own(),art:B(58,8,84,92,'#fff',-4)+'<path d="M74 36H124M74 54H124M74 72H104" stroke="#9ea2cf" stroke-width="6" stroke-linecap="round"/><path d="M118 88L158 36 170 46 130 96 114 100Z" fill="#ff5a3c"/>'}];
+
+/* ---------- home ---------- */
+let sub='All',page=0;
+$('subs').innerHTML=['All',...new Set(G.map(g=>g.sub))].map(x=>`<option value="${x}">${x=='All'?'All subjects':x}</option>`).join('');
+const drawHome=()=>{const q=$('q').value.trim().toLowerCase(),l=G.filter(g=>(sub=='All'||g.sub==sub)&&(g.name+g.sub+g.line).toLowerCase().includes(q));
+const e=$('grid'),W=e.clientWidth,H=e.clientHeight,small=W<560,mw=small?104:128,mh=small?62:74,C=Math.max(1,Math.floor((W+8)/(mw+8))),Y=Math.max(1,Math.floor((H+8)/(mh+8)));
+let best=null;for(let c=1;c<=C;c++){const y=Math.ceil(l.length/c);if(y>Y||!y)continue;const f=Math.abs(Math.log((W/c)/(H/y)/1.35))+(c*y-l.length)*.12;if(!best||f<best.f)best={c,y,f}}
+const {c,y}=best||{c:C,y:Y},n=c*y,pages=Math.max(1,Math.ceil(l.length/n));page=Math.max(0,Math.min(page,pages-1));
+e.style.gridTemplate=`repeat(${y},minmax(0,1fr))/repeat(${c},minmax(0,${l.length<4?'320px':'1fr'}))`;$('pg').hidden=pages<2;$('pn').textContent=`${page+1} of ${pages}`;$('pp').disabled=!page;$('px').disabled=page==pages-1;
+e.innerHTML=l.slice(page*n,page*n+n).map(g=>`<button class="g" style="--c:${COL[g.sub]}" title="${g.line}" data-act="open" data-v="${g.id}"><div class="gi"><svg viewBox="0 0 200 105" aria-hidden="true">${g.art}</svg><h3>${g.name}</h3><span>${g.line}</span>${S.best[g.id]?`<small>Your solo best: ${S.best[g.id]}</small>`:''}</div></button>`).join('')||'<p>No games match. Try another word or subject.</p>'};
+new ResizeObserver(()=>{if(!$('homeV').hidden)drawHome()}).observe($('grid'));
+/* shrink a question until all of it fits its space */
+const fit=()=>{const o=$('sbox'),e=$('stage');let z=1;e.style.zoom=1;while(z>.3&&(o.scrollHeight>o.clientHeight+1||o.scrollWidth>o.clientWidth+1)){z-=.04;e.style.zoom=z}};
+new ResizeObserver(fit).observe($('sbox'));new MutationObserver(fit).observe($('stage'),{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+
+/* ---------- playing ---------- */
+let R=null;
+const stop=()=>{if(R){clearInterval(R.iv);R.dead=1}R=null};
+const every=(f,ms)=>{const r=R;clearInterval(r.iv);r.iv=setInterval(()=>{if(r==R&&!$('dlg').open)f()},ms)};
+const wait=(f,ms)=>{const r=R;setTimeout(()=>{if(r==R)f()},ms)};
+const bar=p=>$('prog').firstChild.style.width=p*100+'%';
+const say=h=>$('msg').innerHTML=h;
+const nextTeam=()=>{S.up=(S.up+1)%L().length};
+const route=()=>{stop();const g=G.find(g=>'#'+g.id==location.hash);document.body.classList.toggle('play',!!g);$('homeV').hidden=!!g;$('playV').hidden=!g;$('home').hidden=!g;$('dlg').open&&$('dlg').close();
+if(!g){drawHome();sync();return}start(g);0};
+const start=g=>{stop();R={g,got:{},i:0,right:0};$('gname').textContent=g.name;$('stage').innerHTML='';say('');bar(0);$('level').parentNode.hidden=['own-quiz'].includes(g.id)||!!g.bank&&0;g.run();sync()};
+const rounds=(solo,team)=>S.mode=='solo'?solo:L().length*(L().length>5?Math.ceil(team/2):team);
+const finish=()=>{const r=R;clearInterval(r.iv);bar(1);const solo=S.mode=='solo',got=r.got[0]||0;let rec=false;if(solo&&got>(S.best[r.g.id]||0)){S.best[r.g.id]=got;rec=true}
+r.steal=0;const rows=solo?`<p>You scored ${got} points.${rec?' That is a new best.':` Your best is ${S.best[r.g.id]||0}.`}</p>`:`<p>${L().filter(t=>r.got[t.id]).map(t=>`${esc(t.name)} +${r.got[t.id]}`).join(', ')||'No points this time.'}</p>`;
+if(r.one)nextTeam();sync();$('who').innerHTML='';$('stage').innerHTML=`<div class="end"><h2>${r.head||'Round over'}</h2>${rows}<div class="row"><button data-act="again" id="again">${r.one&&!solo?esc(up().name)+' go next':'Play again'}</button><button data-act="home">Choose another game</button></div></div>`;say('');$('again').focus({preventScroll:true});checkWin()};
+const advance=()=>{R.i++;R.steal=0;S.up=((R.from??S.up)+1)%L().length;R.next()};
+const nextBtn=t=>{say(`<span>${t}</span><button class="go" id="nx" data-act="next">Next</button>`);$('nx').focus({preventScroll:true})};
+
+function quiz(){const g=R.g,bank=g.bank&&g.bank();R.total=Math.min(rounds(10,3),bank&&g.id=='own-quiz'?bank.length:99);let d=[];
+R.next=()=>{if(R.i>=R.total)return finish();if(bank&&!d.length)d=shuf(bank);R.from=S.up;rnd.m=rnd(1,9);const x=g.make(bank&&d.pop());R.x=x;R.live=1;let w=x.w;if(S.level==0&&g.id!='own-quiz')w=w.slice(0,2);R.o=x.fixed||shuf([x.a,...w]);
+bar(R.i/R.total);$('stage').innerHTML=`<h3 class="ask">${x.q}</h3><div class="opts">${R.o.map((o,i)=>`<button data-act="ans" data-v="${i}"><i>${i+1}</i>${esc(o)}</button>`).join('')}</div>`;
+const lim=S.level==2&&g.id!='own-quiz'?15:0;let s=lim;clearInterval(R.iv);if(lim){say(`<b>${s} seconds left</b>`);every(()=>{s--;if(s<=0){clearInterval(R.iv);R.live=0;bad();reveal('Time is up.')}else say(`<b>${s} seconds left</b>`)},1000)}else say('');sync()};R.next()}
+const reveal=t=>{R.live=0;document.querySelectorAll('.opts button').forEach((b,i)=>{b.disabled=true;if(R.o[i]===R.x.a)b.className='ok';else if(b.className!='no')b.className='dim'});nextBtn(`${t} ${R.x.note||''}`)};
+const answer=i=>{if(!R||!R.live)return;const b=document.querySelectorAll('.opts button')[i];if(!b||b.disabled)return;clearInterval(R.iv);
+if(R.o[i]===R.x.a){good();const p=R.steal?5:10;award(up(),p);reveal(`<b>Right! +${p}</b>`);return}
+bad();b.className='no';b.disabled=true;if(!R.steal&&L().length>1&&R.o.length>2){R.steal=1;nextTeam();sync();say(`Not that one. ${esc(up().name)} can steal for 5 points.`)}else reveal('Not that one.')};
+
+function sprint(math){R.one=1;const secs=math?45:40;let t=secs,n=0,a;const v=S.level;
+$('stage').innerHTML=`<div class="ask big d" id="pr">Ready?</div><button class="go" id="beg">Start the clock</button><input id="ans" hidden autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer" ${math?'inputmode="numeric"':''}>`;
+const ask=()=>{const e=$('ans');e.value='';if(!math){do a=pick(TYPE);while(a.length>[5,7,20][v]||a.length<[0,4,5][v]);$('pr').textContent=a;return}
+const k=rnd(0,v?3:1),m=[10,12,20][v];let x=rnd(2,[10,50,99][v]),y=rnd(2,[10,50,99][v]);if(k==1&&y>x)[x,y]=[y,x];if(k>1){x=rnd(2,m);y=rnd(2,v==2?12:10)}
+a=k==0?x+y:k==1?x-y:k==2?x*y:x;$('pr').textContent=k==0?`${x} + ${y}`:k==1?`${x} − ${y}`:k==2?`${x} × ${y}`:`${x*y} ÷ ${y}`;a=String(a)};
+$('beg').onclick=()=>{$('beg').remove();$('ans').hidden=false;$('ans').focus();ask();say(`<b>${t} seconds left</b>`);every(()=>{t--;bar(1-t/secs);say(`<b>${t} seconds left</b> ${n} right`);if(t<=0){R.head=`${n} right`;award(up(),n*2);finish()}},1000)};
+$('ans').oninput=e=>{if(e.target.value.trim().toLowerCase()===a){n++;beep(740,.08);ask()}}}
+
+function soup(){R.total=rounds(6,2);const len=[[0,5],[6,7],[7,9]][S.level],d=shuf(WORDS.filter(w=>w[0].length>=len[0]&&w[0].length<=len[1]));let w,use,mix;
+const show=()=>{$('stage').innerHTML=`<h3 class="ask">${w[1]}</h3><div class="tiles">${[...w[0]].map((_,i)=>`<span>${use[i]!=null?mix[use[i]]:''}</span>`).join('')}</div><div class="tiles">${mix.map((c,i)=>`<button data-l="${i}" aria-label="Letter ${c}" ${use.includes(i)?'disabled':''}>${c}</button>`).join('')}</div>`;
+$('stage').onclick=e=>{const b=e.target.closest('[data-l]');if(b)R.tap(+b.dataset.l)}};
+const tools=()=>say(`<button id="bk">Take back</button><button id="hn">First letter, half points</button><button id="gv">Show answer</button>`)||0;
+R.tap=i=>{if(!R.live||use.includes(i))return;use.push(i);beep(420+use.length*40,.06);show();if(use.length==w[0].length){if(use.map(i=>mix[i]).join('').toLowerCase()==w[0]){R.live=0;good();const p=R.hint?5:10;award(up(),p);nextBtn(`<b>${w[0]}! +${p}</b>`)}else{bad();wait(()=>{use=R.hint?[R.h0]:[];show()},450)}}};
+R.back=()=>{if(R.live&&use.length>(R.hint?1:0)){use.pop();show()}};
+R.key=k=>{const i=mix.findIndex((c,j)=>c.toLowerCase()==k&&!use.includes(j));if(i>=0)R.tap(i)};
+$('msg').onclick=e=>{if(!R||R.g.id!='letter-soup')return;const id=e.target.id;if(id=='bk')R.back();if(id=='hn'&&!R.hint&&R.live){R.hint=1;R.h0=mix.findIndex(c=>c.toLowerCase()==w[0][0]);use=[R.h0];show()}if(id=='gv'&&R.live){R.live=0;nextBtn(`It was <b>${w[0]}</b>.`)}};
+R.next=()=>{if(R.i>=R.total)return finish();w=d[R.i%d.length];R.from=S.up;use=[];R.hint=0;R.live=1;do mix=shuf([...w[0].toUpperCase()]);while(mix.join('').toLowerCase()==w[0]);bar(R.i/R.total);show();tools();sync()};R.next()}
+
+function timeline(){R.total=rounds(5,2);R.next=()=>{if(R.i>=R.total)return finish();R.from=S.up;const ev=shuf(EV).slice(0,[3,4,5][S.level]),ord=[...ev].sort((a,b)=>a[1]-b[1]);let k=0,miss=0;bar(R.i/R.total);
+$('stage').innerHTML=`<h3 class="ask">Which came first? Tap them in order.</h3><div class="opts">${ev.map((e,i)=>`<button data-e="${i}"><i>?</i><span>${e[0]}</span></button>`).join('')}</div>`;say('Full points for no mistakes, half for one.');
+$('stage').onclick=e=>{const b=e.target.closest('[data-e]');if(!b||b.disabled)return;const x=ev[b.dataset.e];if(x===ord[k]){k++;b.disabled=true;b.className='ok';b.firstChild.textContent=k;b.lastChild.textContent=`${x[0]}, ${x[1]<0?'about '.repeat(x[1]==-2560)+-x[1]+' BCE':x[1]}`;beep(500+k*80);if(k==ord.length){const p=[10,5][miss]||0;p?good():0;award(up(),p);nextBtn(p?`<b>In order! +${p}</b>`:'In order at last, with no points this time.')}}else{miss++;bad();say('Something else came before that.')}};sync()};R.next()}
+
+function twins(){const n=[6,8,10][S.level],c=shuf(shuf(PAIR).slice(0,n).flatMap((p,i)=>p.map(t=>({t,i}))));let open=[],done=0,miss=0,lock=0;
+$('stage').innerHTML=`<div class="cards" style="--w:${[4,5,5][S.level]}">${c.map((_,i)=>`<button data-c="${i}" aria-label="Card ${i+1}, face down"></button>`).join('')}</div>`;say('A pair is worth 5 points'+(L().length>1?' and another go.':'.'));
+const face=(i,on)=>{const b=$('stage').querySelector(`[data-c="${i}"]`);b.textContent=on?c[i].t:'';b.classList.toggle('open',on);b.setAttribute('aria-label',on?c[i].t:`Card ${i+1}, face down`)};
+$('stage').onclick=e=>{const b=e.target.closest('[data-c]');if(!b||lock)return;const i=+b.dataset.c;if(open.includes(i)||c[i].ok)return;open.push(i);face(i,true);beep(480,.06);if(open.length<2)return;const[x,y]=open;
+if(c[x].i==c[y].i){c[x].ok=c[y].ok=1;open.forEach(j=>$('stage').querySelector(`[data-c="${j}"]`).classList.add('ok'));open=[];done++;good();award(up(),5);bar(done/n);say(`<b>${esc(c[x].t)} and ${esc(c[y].t)}: a pair! +5</b>`);if(done==n){R.head='All pairs found';if(S.mode=='solo')award(up(),Math.max(0,30-2*miss));lock=1;wait(finish,1100)}}
+else{miss++;lock=1;wait(()=>{open.forEach(j=>face(j,false));open=[];lock=0;nextTeam();sync()},1100)}}}
+
+function echo(){R.one=1;const C=['#ff5a3c','#2f62ff','#2ba56c','#ffd23f'],F=[330,415,494,659],ms=[620,470,330][S.level],q=[];let at=0,ready=0;
+$('stage').innerHTML=`<div class="pads">${C.map((c,i)=>`<button data-p="${i}" style="background:${c}" aria-label="Pad ${i+1}"></button>`).join('')}</div>`;say('<button class="go" id="eg">Start</button>');
+const lit=(i,t)=>{const b=$('stage').querySelector(`[data-p="${i}"]`);b.classList.add('lit');beep(F[i],.25);setTimeout(()=>b.classList.remove('lit'),t)};
+const show=()=>{ready=0;at=0;q.push(rnd(0,3));say(`Watch: ${q.length} step${q.length>1?'s':''}`);q.forEach((p,i)=>wait(()=>lit(p,ms*.65),500+i*ms));wait(()=>{ready=1;say('Your turn')},500+q.length*ms)};
+$('eg').onclick=show;
+$('stage').onclick=e=>{const b=e.target.closest('[data-p]');if(!b||!ready)return;const i=+b.dataset.p;if(i!=q[at]){ready=0;bad();const n=q.length-1;R.head=n?`${n} step${n>1?'s':''} remembered`:'Out on step one';award(up(),n*3);wait(finish,500);return}lit(i,180);if(++at==q.length){ready=0;bar(Math.min(1,q.length/12));wait(show,500)}}}
+
+function angle(){R.total=rounds(6,2);const tol=[10,6,3][S.level];R.next=()=>{if(R.i>=R.total)return finish();R.from=S.up;const a=S.level?rnd(12,345):rnd(3,17)*10,o=rnd(0,359)*(S.level>0),P=(d,r)=>{const t=(d+o)*Math.PI/180;return`${(200+r*Math.cos(t)).toFixed(1)} ${(130-r*Math.sin(t)).toFixed(1)}`};bar(R.i/R.total);
+const sec=(d,r,c)=>`<path d="M200 130L${P(0,r)}A${r} ${r} 0 ${d>180?1:0} 0 ${P(d,r)}Z" fill="${c}"/>`;
+$('stage').innerHTML=`<h3 class="ask">How big is the shaded angle?</h3><div class="ang"><svg id="angle" viewBox="60 0 280 260" role="img" aria-label="An angle to estimate">${sec(a,55,'#ff5a3c')}<path d="M${P(0,118)}L200 130L${P(a,118)}" stroke="var(--ink)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="d big" id="gv2">180°</div><input id="gs" type="range" min="0" max="360" value="180" aria-label="Your estimate in degrees"></div></div>`;
+say(`<button class="go" id="lk">Lock it in</button><span>Within ${tol}° scores 10, within ${tol*2}° scores 5.</span>`);$('gs').oninput=e=>$('gv2').textContent=e.target.value+'°';
+$('lk').onclick=()=>{const d=Math.abs($('gs').value-a),p=d<=tol?10:d<=tol*2?5:0;$('gs').disabled=true;p?good():bad();award(up(),p);nextBtn(`<b>It is ${a}°.</b> ${d?`You were ${d}° away.`:'Spot on.'} ${p?'+'+p:''}`)};sync()};R.next()}
+
+const EX=`Which animal is the fastest on land? | Cheetah | Lion | Horse | Ostrich
+How many sides does a pentagon have? | 5 | 6 | 4
+Who wrote Romeo and Juliet? | William Shakespeare | Charles Dickens | Jane Austen`;
+const parse=t=>t.split('\n').map(l=>l.split('|').map(x=>x.trim()).filter(Boolean)).filter(r=>r.length>2);
+function own(){$('who').innerHTML='';R.edit=1;$('stage').innerHTML=`<div id="own"><label for="ot">One question per line. Put the right answer first, then the wrong ones, with | between them. The answers are shuffled when you play. Your quiz is saved in this browser only.</label><textarea id="ot" spellcheck="true"></textarea><div><button class="go" id="op">Play this quiz</button> <span id="oc"></span></div></div>`;$('ot').value=S.own||EX;
+const c=()=>{const n=parse($('ot').value).length;$('oc').textContent=`${n} question${n==1?'':'s'} ready`;$('op').disabled=!n};c();$('ot').oninput=()=>{S.own=$('ot').value;save();c()};
+$('op').onclick=()=>{const b=parse($('ot').value);R.g={...R.g,bank:()=>b,make:mk.row};$('stage').onclick=null;quiz();R.total=b.length;bar(0)}}
+
+/* ---------- events ---------- */
+const act={home(){location.hash='';if(R)route()},open(b){location.hash=b.dataset.v},pg(b){page+=+b.dataset.v;drawHome()},
+sco(b){const i=+b.dataset.i,t=L()[i],go=v=>()=>{award(t,v);v>0?good():bad();checkWin()},o=[['−5',go(-5)],['+5',go(5)],['+10',go(10)]];if(!R&&S.mode!='solo'&&S.teams.length>1)o.push(['Delete team',()=>act.del(b)]);o.push(['Close',()=>{}]);box(`${fig(t)}<h2>${esc(t.name)}</h2><p>${t.score} points</p>`,o)},
+mode(b){if(S.mode==b.dataset.v)return;S.mode=b.dataset.v;S.up=0;cheered=false;const g=R&&R.g;stop();drawTrack();if(g)route()},
+snd(){S.snd=!S.snd;sync();beep(660)},full(){const d=document;(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen?.())?.catch(()=>{})},
+up(b){if(R&&R.steal)return;S.up=+b.dataset.i;if(R&&R.from!=null)R.from=S.up;sync()},pts(b){const v=+b.dataset.v;award(L()[b.dataset.i],v);v>0?good():bad();checkWin()},
+del(b){const i=+b.dataset.i;if(S.teams.length<2)return;box(`<h2>Delete ${esc(S.teams[i].name)}?</h2><p>Their points go too.</p>`,[['Delete',()=>{S.teams.splice(i,1);if(i<S.up)S.up--;drawTrack()}],['Cancel',()=>{}]])},
+emo(b){const t=L()[b.dataset.i];box(`<h2>Pick a runner</h2><p><label for="em">Type or paste one emoji for ${esc(t.name)}</label></p><input id="em" maxlength="14" autocomplete="off" style="font-size:36px;width:130px;text-align:center;background:#fff;color:#171a45">`,[['Save',()=>{const v=$('em').value.trim();if(v){t.e=window.Intl?.Segmenter?[...new Intl.Segmenter().segment(v)][0].segment:v;drawTrack()}}],['Cancel',()=>{}]]);$('em').value=t.e||''},
+delp(){if(S.teams.length<2)return box('<h2>Only one team left</h2><p>Add another team before you delete this one.</p>',[['OK',()=>{}]]);box('<h2>Delete which team?</h2>',[...S.teams.map((t,i)=>[`${t.e?esc(t.e)+' ':''}${esc(t.name)}`,()=>act.del({dataset:{i}})]),['Cancel',()=>{}]]);$('dlg').classList.add('list')},
+add(){if(S.teams.length>9)return box('<h2>The track is full</h2><p>Ten teams is the most it holds.</p>',[['OK',()=>{}]]);const k=[0,1,2,3,4,5].find(k=>!S.teams.some(t=>t.k==k))??0;S.teams.push({id:Math.max(...S.teams.map(t=>t.id))+1,k,name:KINDS[k][0],score:0});drawTrack()},
+pick(){let n=12+rnd(0,L().length-1);const f=()=>{nextTeam();sync();beep(400+S.up*70,.05);if(n-->0)setTimeout(f,60+(12-n)*9);else good()};f()},
+undo(){const h=S.hist.pop();if(!h)return;const t=[...S.teams,S.solo].find(t=>t.id==h[0]);if(t)t.score=Math.max(0,t.score-h[1]);sync()},
+reset(){box('<h2>Start a new race?</h2><p>Every score goes back to 0.</p>',[['New race',reset],['Cancel',()=>{}]])},
+ans(b){answer(+b.dataset.v)},next(){advance()},again(){const g=G.find(g=>g.id==R.g.id);$('stage').onclick=null;start(g)}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)act[b.dataset.act](b)});
+$('lanes').addEventListener('input',e=>{L()[e.target.dataset.i].name=e.target.value||' ';sync()});
+$('q').oninput=()=>{page=0;drawHome()};$('subs').onchange=e=>{sub=e.target.value;page=0;drawHome()};$('goal').onchange=e=>{S.goal=+e.target.value;cheered=false;sync()};
+$('level').onchange=e=>{S.level=+e.target.value;save();if(R){$('stage').onclick=null;start(G.find(g=>g.id==R.g.id))}};
+addEventListener('keydown',e=>{if(!R||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey||$('dlg').open)return;if(/^[1-9]$/.test(e.key)&&R.x)answer(e.key-1);if(R.key&&R.live){if(/^[a-z]$/i.test(e.key))R.key(e.key.toLowerCase());if(e.key=='Backspace')R.back()}});
+addEventListener('hashchange',()=>{$('stage').onclick=null;route()});
+const boot=d=>{load(d&&d.S);drawTrack();route()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
+drawTrack();route();hot?.ready?.(d=>{if(d&&d.S)boot(d)});
+}
+</script></body></html>
